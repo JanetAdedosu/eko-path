@@ -4,6 +4,7 @@ import { useState } from 'react'
 // import viteLogo from './assets/vite.svg'
 import './App.css'
 import LearningWorkspace from './component/LearningWorkspace'
+import NotebookCover from './component/NotebookCover'
 
 
 function App() {
@@ -23,7 +24,18 @@ function App() {
 
   setActiveTopic(selectedTopic)
 }
+if (!isNotebookOpen) {
+  return (
+    <NotebookCover
+      onOpen={() => setIsNotebookOpen(true)}
+    />
+  )
+}
+/*When the application starts, isNotebookOpen is false.
 
+React displays NotebookCover.
+
+When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React renders the application again, skips the closed notebook condition and displays our existing homepage.*/
     if (activeTopic !== null) {
   return (
     <div className="app">
