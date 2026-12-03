@@ -10,6 +10,11 @@ When the student clicks the button:
  That function runs and tells our main application to open the notebook.*/
 
 function NotebookCover({ onOpen }: NotebookCoverProps) {
+  const [isOpening, setIsOpening] = useState(false)
+
+function handleOpenNotebook() {
+  setIsOpening(true)
+}
   return (
     <main className="notebook-welcome">
       <div className="notebook-cover">
