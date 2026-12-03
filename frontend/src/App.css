@@ -629,3 +629,171 @@ input {
 .diagnostic-response {
   background: #EDF2FA;
 }
+
+
+/* ==========================================
+   Ẹ̀kọ́ Path — Closed Notebook Cover
+   ========================================== */
+
+.notebook-welcome {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background: #F1F5FC;
+}
+
+.notebook-cover {
+  position: relative;
+  width: min(420px, 100%);
+  min-height: 580px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 55px 45px;
+  border-radius: 12px 24px 24px 12px;
+
+  background: linear-gradient(
+    100deg,
+    #081C3C 0%,
+    #183663 8%,
+    #102A56 20%,
+    #0B2149 100%
+  );
+
+  color: #FFF9ED;
+
+  box-shadow:
+    8px 8px 0 #091B38,
+    15px 25px 45px rgba(16, 42, 86, 0.25);
+
+  border: 1px solid #294875;
+}
+
+/* Decorative notebook stitching */
+
+.notebook-cover::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed rgba(255, 249, 237, 0.4);
+  border-radius: 8px 18px 18px 8px;
+  pointer-events: none;
+}
+
+/* Elastic notebook strap */
+
+.notebook-strap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 24px;
+  width: 15px;
+
+  background: repeating-linear-gradient(
+    to right,
+    #081C3C 0px,
+    #081C3C 2px,
+    #294875 3px,
+    #294875 4px
+  );
+
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+/* Original glossy blue logo */
+
+.cover-logo {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  border-radius: 22px;
+  margin-bottom: 20px;
+}
+
+/* Brand name */
+
+.notebook-cover h1 {
+  font-size: clamp(32px, 8vw, 46px);
+  letter-spacing: -1.5px;
+  margin: 0;
+  text-align: center;
+}
+
+.cover-tagline {
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+  margin: 12px 0;
+}
+
+/* Gold decorative line */
+
+.cover-gold-line {
+  width: 95px;
+  height: 3px;
+  background: #E8B84D;
+  border-radius: 50%;
+  margin: 12px 0 65px;
+}
+
+/* Open Notebook button */
+
+.open-notebook-button {
+  position: relative;
+  padding: 15px 26px;
+
+  background: transparent;
+  color: #FFF9ED;
+  border: 2px solid #E8B84D;
+  border-radius: 40px;
+
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.open-notebook-button:hover {
+  background: #E8B84D;
+  color: #102A56;
+  transform: translateY(-2px);
+}
+
+.open-notebook-button:focus-visible {
+  outline: 3px solid #DCE8FA;
+  outline-offset: 5px;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+  .notebook-cover {
+    min-height: 500px;
+    padding: 40px 30px;
+  }
+
+  .notebook-strap {
+    right: 15px;
+    width: 12px;
+  }
+
+  .cover-logo {
+    width: 95px;
+    height: 95px;
+  }
+
+  .cover-tagline {
+    font-size: 14px;
+  }
+}
