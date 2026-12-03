@@ -57,7 +57,8 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
   // }
 
   return (
-    <div className="app">
+    <div className="app notebook-open-page">
+    <div className="opened-notebook">
       <header className="header">
         <div className="brand">
           <img
@@ -114,6 +115,7 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
           Your learning journey begins with one topic.
         </p>
       </main>
+    </div>
     </div>
   )
 }
