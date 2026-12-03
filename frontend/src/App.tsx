@@ -57,7 +57,10 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
   // }
 
   return (
-    <div className="app notebook-open-page">
+  <NotebookCover
+    isOpen={isNotebookOpen}
+    onOpen={() => setIsNotebookOpen(true)}
+  >
     <div className="opened-notebook">
       <div className="notebook-rings" aria-hidden="true">
           {Array.from({ length: 14 }, (_, index) => (
@@ -125,7 +128,7 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
         </p>
       </main>
     </div>
-    </div>
+    </NotebookCover>
   )
 }
 
