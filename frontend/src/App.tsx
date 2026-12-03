@@ -24,13 +24,13 @@ function App() {
 
   setActiveTopic(selectedTopic)
 }
-if (!isNotebookOpen) {
-  return (
-    <NotebookCover
-      onOpen={() => setIsNotebookOpen(true)}
-    />
-  )
-}
+// if (!isNotebookOpen) {
+//   return (
+//     <NotebookCover
+//       onOpen={() => setIsNotebookOpen(true)}
+//     />
+//   )
+// }
 /*When the application starts, isNotebookOpen is false.
 
 React displays NotebookCover.
