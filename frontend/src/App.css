@@ -1194,3 +1194,170 @@ background-blend-mode: soft-light, normal;
     animation-duration: 0.01ms;
   }
 }
+
+
+
+/* ==========================================
+   Ẹ̀kọ́ Path — Seamless Physical Notebook
+   ========================================== */
+
+.notebook-welcome {
+  overflow: hidden;
+  padding: 45px 24px 85px;
+}
+
+/* The complete notebook */
+
+.physical-notebook {
+  position: relative;
+
+  width: min(420px, 100%);
+  min-height: 580px;
+
+  perspective: 2200px;
+
+  transition:
+    width 1.4s cubic-bezier(0.45, 0.05, 0.2, 1),
+    transform 1.4s cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+
+/* Actual page underneath the cover */
+
+.notebook-content {
+  position: relative;
+  min-height: 580px;
+}
+
+.notebook-content .opened-notebook {
+  width: 100%;
+  min-height: 580px;
+}
+
+/* Hide page content while the notebook is closed */
+
+.physical-notebook:not(.is-open) .notebook-content {
+  height: 580px;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.physical-notebook.is-open .notebook-content {
+  visibility: visible;
+}
+
+/* The rotating cover */
+
+.rotating-cover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+
+  transform-origin: left center;
+  transform-style: preserve-3d;
+
+  transition:
+    transform 1.4s cubic-bezier(0.45, 0.05, 0.2, 1);
+
+  z-index: 10;
+}
+
+/* Front and reverse faces */
+
+.rotating-cover .cover-front,
+.rotating-cover .cover-back {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  min-height: 0;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Inside cover */
+
+.cover-back {
+  background: linear-gradient(
+    to right,
+    #E8DDCB,
+    #F7EFDF 15%,
+    #F7EFDF 85%,
+    #D8CBB6
+  );
+
+  border: 8px solid #102A56;
+  border-radius: 22px 8px 8px 22px;
+
+  transform: rotateY(180deg);
+
+  box-shadow:
+    inset 0 0 20px rgba(80, 60, 30, 0.1);
+}
+
+.cover-back::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+
+  border: 1px solid #D3C5AE;
+  border-radius: 10px;
+}
+
+/* Opened notebook position */
+
+.physical-notebook.is-open {
+  width: min(700px, 62vw);
+  transform: translateX(12vw);
+}
+
+/* Physically rotate the cover to the left */
+
+.physical-notebook.is-open .rotating-cover {
+  transform: rotateY(-180deg);
+  pointer-events: none;
+}
+
+/* Keep the visible inside cover narrower */
+
+.physical-notebook.is-open .cover-back {
+  clip-path: inset(0 0 0 55% round 8px);
+}
+
+/* Responsive behaviour */
+
+@media (max-width: 700px) {
+  .physical-notebook {
+    min-height: 500px;
+  }
+
+  .physical-notebook:not(.is-open) .notebook-content {
+    height: 500px;
+    min-height: 500px;
+  }
+
+  .physical-notebook.is-open {
+    width: 100%;
+    transform: none;
+  }
+
+  .physical-notebook.is-open .rotating-cover {
+    opacity: 0;
+    transition:
+      transform 1.4s ease,
+      opacity 0.3s ease 1.1s;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .physical-notebook,
+  .rotating-cover {
+    transition-duration: 0.01ms;
+    transition-delay: 0ms;
+  }
+}
