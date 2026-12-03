@@ -1,3 +1,5 @@
+import { useState } from 'react'
+// we use useState to create a state variable that will hold the topic the student wants to learn about. We also use it to create a state variable that will track whether the notebook is open or closed.
 type NotebookCoverProps = {
   onOpen: () => void
 }
