@@ -55,7 +55,8 @@ function handleOpenNotebook() {
         <button
           type="button"
           className="open-notebook-button"
-          onClick={onOpen}
+          onClick={handleOpenNotebook}
+          disabled={isOpening}
         >
           Open Notebook →
         </button>
