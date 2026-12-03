@@ -997,3 +997,60 @@ background-blend-mode: soft-light, normal;
 .notebook-open-page {
   padding-bottom: 85px;
 }
+
+
+
+/* Topic selection form */
+
+.opened-notebook .topic-form {
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Separate rounded input */
+
+.opened-notebook .topic-form input {
+  flex: none;
+  width: 100%;
+  padding: 19px 24px;
+
+  background: #FFFDF8;
+  border: 1px solid #9DB4D6;
+  border-radius: 40px;
+
+  box-shadow: 0 4px 8px rgba(16, 42, 86, 0.08);
+}
+
+.opened-notebook .topic-form input:focus {
+  outline: 2px solid #2864B4;
+  outline-offset: 3px;
+}
+
+/* Midnight-blue Start Learning button */
+
+.opened-notebook .topic-form button {
+  width: min(270px, 100%);
+  padding: 17px 30px;
+
+  background: linear-gradient(
+    to bottom,
+    #183B70,
+    #081C3C
+  );
+
+  border-radius: 40px;
+  color: #FFF9ED;
+
+  box-shadow: 0 5px 10px rgba(16, 42, 86, 0.18);
+}
+
+.opened-notebook .topic-form button:disabled {
+  background: #102A56;
+  opacity: 0.6;
+}
