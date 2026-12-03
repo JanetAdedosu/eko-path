@@ -10,6 +10,13 @@ function App() {
   const [topic, setTopic] = useState('')
   const [activeTopic, setActiveTopic] = useState<string | null>(null)
 
+  const [isNotebookOpen, setIsNotebookOpen] = useState(false)
+  // What does this mean?
+  // isNotebookOpen tells React whether the notebook is open.
+  // setIsNotebookOpen allows us to change its status.
+  // false means the notebook is initially closed.
+  // Think of it like a light switch. false is off, and true is on.
+
   function handleStartLearning() {
     const selectedTopic = topic.trim()
     if (!selectedTopic) return
