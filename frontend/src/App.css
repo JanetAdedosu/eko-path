@@ -821,3 +821,66 @@ background-blend-mode: soft-light, normal;
 
   pointer-events: none;
 }
+
+
+/* ==========================================
+   Ẹ̀kọ́ Path — Opened Notebook
+   ========================================== */
+
+.notebook-open-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 24px;
+  background: #F1F5FC;
+}
+
+.opened-notebook {
+  position: relative;
+  width: min(950px, 100%);
+  min-width: 0;
+
+  background: #FFF9ED;
+
+  border: 9px solid #102A56;
+  border-radius: 22px;
+
+  box-shadow:
+    0 5px 0 #091B38,
+    0 25px 60px rgba(16, 42, 86, 0.18);
+}
+
+/* Place the header inside the notebook */
+
+.opened-notebook .header {
+  background: transparent;
+  border-bottom: none;
+  padding: 30px 35px 20px 75px;
+}
+
+/* Integrate our existing hero into the notebook */
+
+.opened-notebook .hero {
+  max-width: none;
+  margin: 0;
+  padding: 65px 50px 70px 85px;
+
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .notebook-open-page {
+    padding: 20px 12px;
+  }
+
+  .opened-notebook .header {
+    padding: 20px 15px 15px 35px;
+  }
+
+  .opened-notebook .hero {
+    padding: 45px 20px 50px 40px;
+  }
+}
