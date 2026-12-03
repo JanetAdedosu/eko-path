@@ -42,7 +42,7 @@ function App() {
       <header className="header">
         <div className="brand">
           <img
-            src="/images/eko-logo.png"
+            src="/images/eko-logo-blue.png"
             alt="Ẹ̀kọ́ Path logo"
             className="brand-logo"
           />
