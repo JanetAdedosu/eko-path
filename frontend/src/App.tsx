@@ -59,6 +59,15 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
   return (
     <div className="app notebook-open-page">
     <div className="opened-notebook">
+      <div className="notebook-rings" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, index) => (
+          <span className="binding-ring" key={index} />
+          ))}
+      </div>
+
+      <div className="notebook-bookmark" aria-hidden="true" />
+
+
       <header className="header">
         <div className="brand">
           <img
