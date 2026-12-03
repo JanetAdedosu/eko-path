@@ -17,7 +17,24 @@ function handleOpenNotebook() {
 }
   return (
     <main className="notebook-welcome">
-      <div className="notebook-cover">
+  <div className="notebook-animation-stage">
+
+    <div
+      className="notebook-underpage"
+      aria-hidden="true"
+    />
+
+    <div
+      className={`notebook-cover ${isOpening ? 'is-opening' : ''}`}
+      onAnimationEnd={(event) => {
+        if (
+          event.target === event.currentTarget &&
+          event.animationName === 'openNotebook'
+        ) {
+          onOpen()
+        }
+      }}
+    >
 
         <div className="notebook-strap" aria-hidden="true" />
 
@@ -44,7 +61,9 @@ function handleOpenNotebook() {
         </button>
 
       </div>
+      </div>
     </main>
+    
   )
 }
 
