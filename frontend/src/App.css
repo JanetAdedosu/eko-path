@@ -724,6 +724,8 @@ input {
   letter-spacing: -1.5px;
   margin: 0;
   text-align: center;
+  color: #FFF9ED;
+  font-weight: 700;
 }
 
 .cover-tagline {
