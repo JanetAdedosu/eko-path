@@ -437,3 +437,195 @@ input {
   border-radius: 12px;
   overflow-wrap: anywhere;
 }
+
+
+
+
+/* ==========================================================
+   Ẹ̀kọ́ Path — Midnight Blue Theme (Experiment 1)
+   ==========================================================
+
+   PURPOSE:
+   Change the existing green-and-cream color scheme to
+   midnight blue, while preserving our homepage layout.
+
+   IMPORTANT:
+   These rules override earlier CSS color declarations.
+   We are not changing the component structure, spacing,
+   notebook dimensions, or typography.
+
+   If we dislike this theme, we can remove this entire block.
+   ========================================================== */
+
+
+/* 1. Define our brand colors in one place.
+   CSS variables allow us to change colors later without
+   searching through every selector. */
+
+:root {
+  --eko-midnight: #102A56;
+  --eko-midnight-hover: #1C4079;
+  --eko-accent: #3865A0;
+  --eko-background: #F4F6FA;
+  --eko-paper: #FFFDF8;
+  --eko-text: #17243A;
+  --eko-muted: #68758A;
+  --eko-border: #DCE3EE;
+  --eko-lines: rgba(56, 101, 160, 0.055);
+
+  color: var(--eko-text);
+  background: var(--eko-background);
+}
+
+
+/* 2. Change only the page background color.
+   Keep the existing horizontal notebook lines. */
+
+.app {
+  background-color: var(--eko-background);
+
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    var(--eko-lines) 36px
+  );
+}
+
+
+/* 3. Change header colors.
+   Keep the logo, tagline, alignment, and dimensions. */
+
+.header {
+  background: rgba(244, 246, 250, 0.96);
+  border-bottom-color: var(--eko-border);
+}
+
+.brand-name {
+  color: var(--eko-midnight);
+}
+
+.header-caption {
+  color: var(--eko-muted);
+}
+
+
+/* 4. Recolor the existing homepage notebook.
+   Do not change its width, height, position, or padding. */
+
+.hero {
+  background-color: var(--eko-paper);
+  border-color: var(--eko-border);
+
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    var(--eko-lines) 36px
+  );
+
+  box-shadow:
+    0 20px 60px rgba(16, 42, 86, 0.07),
+    0 3px 10px rgba(16, 42, 86, 0.03);
+}
+
+
+/* 5. Keep the traditional notebook red margin.
+   Recolor the punched holes to neutral gray. */
+
+.hero::after {
+  background: #E5E9F0;
+  border-color: #D6DDE7;
+
+  box-shadow:
+    0 140px 0 #E5E9F0,
+    0 280px 0 #E5E9F0,
+    0 420px 0 #E5E9F0;
+}
+
+
+/* 6. Recolor the heading and supporting text. */
+
+.eyebrow {
+  color: var(--eko-accent);
+}
+
+.hero h1 {
+  color: var(--eko-text);
+}
+
+.hero h1 span {
+  color: var(--eko-accent);
+}
+
+.description,
+.helper-text {
+  color: var(--eko-muted);
+}
+
+
+/* 7. Recolor the topic input and Start Learning button.
+   Keep the same form layout and button dimensions. */
+
+.topic-form {
+  border-color: var(--eko-border);
+
+  box-shadow: 0 8px 28px rgba(16, 42, 86, 0.07);
+}
+
+.topic-form input {
+  color: var(--eko-text);
+}
+
+.topic-form input::placeholder {
+  color: #929DB0;
+}
+
+.topic-form button:not(:disabled) {
+  background: var(--eko-midnight);
+}
+
+.topic-form button:not(:disabled):hover {
+  background: var(--eko-midnight-hover);
+}
+
+
+/* 8. Recolor the existing learning workspace.
+   This does not yet introduce the page-turn animation. */
+
+.learning-workspace {
+  background: var(--eko-paper);
+  border-color: var(--eko-border);
+
+  box-shadow: 0 12px 36px rgba(16, 42, 86, 0.07);
+}
+
+.back-button,
+.learning-workspace h1,
+.diagnostic-form label {
+  color: var(--eko-midnight);
+}
+
+
+/* 9. Recolor the student-answer form. */
+
+.diagnostic-form textarea {
+  border-color: var(--eko-border);
+  color: var(--eko-text);
+}
+
+.diagnostic-form textarea:focus {
+  outline-color: var(--eko-accent);
+}
+
+.diagnostic-form button {
+  background: var(--eko-midnight);
+}
+
+.diagnostic-form button:not(:disabled):hover {
+  background: var(--eko-midnight-hover);
+}
+
+.diagnostic-response {
+  background: #EDF2FA;
+}
