@@ -1054,3 +1054,70 @@ background-blend-mode: soft-light, normal;
   background: #102A56;
   opacity: 0.6;
 }
+
+
+/* Our current notebook is slightly too spacious vertically. The screenshot shows the bottom extending beyond the visible browser area. */
+
+
+.opened-notebook .hero {
+  min-height: 0;
+  padding: 40px 50px 50px 85px;
+}
+
+.opened-notebook .hero h1 {
+  color: #102A56;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -1.5px;
+}
+
+.opened-notebook .hero h1 span {
+  color: #102A56;
+}
+
+.opened-notebook .eyebrow {
+  display: inline-block;
+  background: #DCE8FA;
+  color: #102A56;
+  padding: 8px 18px;
+  border-radius: 8px;
+}
+
+.opened-notebook .description {
+  margin: 20px 0 30px;
+}
+
+.opened-notebook .helper-text {
+  font-style: italic;
+  margin-top: 25px;
+}
+
+/* Mobile notebook adjustments */
+
+@media (max-width: 600px) {
+  .opened-notebook .hero {
+    padding: 30px 16px 35px 36px;
+  }
+
+  .opened-notebook::before {
+    left: 25px;
+  }
+
+  .notebook-rings {
+    left: -12px;
+  }
+
+  .binding-ring {
+    width: 25px;
+    height: 10px;
+    border-width: 3px;
+  }
+
+  .notebook-bookmark {
+    left: 45px;
+  }
+
+  .opened-notebook .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
