@@ -45,15 +45,15 @@ function NotebookCover({
             />
 
             <img
-              src="/images/eko-logo-blue.png"
+              src="/images/Bold Yoruba E with Grave Accent and Underdot.png"
               alt="Ẹ̀kọ́ Path logo"
               className="cover-logo"
             />
 
-            <h1>ẹ̀kọ́ Path</h1>
+            <h1>eko path</h1>
 
             <p className="cover-tagline">
-              Learning made intuitive.
+              Learning that adapts to you
             </p>
 
             <div className="cover-gold-line" />
