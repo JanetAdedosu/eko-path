@@ -1574,3 +1574,10 @@ background-blend-mode: soft-light, normal;
     width: 195px;
   }
 }
+
+/* Match the opened notebook to the selected cover */
+
+.notebook-content .opened-notebook,
+.rotating-cover .cover-back {
+  border-color: var(--notebook-color, #F3E9D2);
+}
