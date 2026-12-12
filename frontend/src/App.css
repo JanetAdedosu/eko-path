@@ -1361,3 +1361,216 @@ background-blend-mode: soft-light, normal;
     transition-delay: 0ms;
   }
 }
+
+
+
+
+/* ==========================================
+   Eko Path — Personalised Notebook Colours
+   ========================================== */
+
+/* Keep the leather texture but remove the fixed navy gradient */
+
+.notebook-cover.cover-front {
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.12' filter='url(%23grain)'/%3E%3C/svg%3E"),
+    linear-gradient(
+      100deg,
+      rgba(0, 0, 0, 0.12),
+      transparent 15%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(0, 0, 0, 0.04)
+    );
+
+  background-blend-mode: soft-light, normal;
+  background-color: #F3E9D2;
+
+  color: #102A56;
+  border-color: rgba(16, 42, 86, 0.18);
+
+  box-shadow:
+    8px 8px 0 rgba(16, 42, 86, 0.2),
+    15px 25px 45px rgba(16, 42, 86, 0.18);
+}
+
+/* Dark text for all notebook colours */
+
+.notebook-cover h1,
+.cover-tagline {
+  color: #102A56;
+}
+
+/* Preserve the original blue logo */
+
+.cover-logo {
+  filter: none;
+  border-radius: 0;
+}
+
+/* Notebook stitching */
+
+.notebook-cover::before {
+  border-color: rgba(16, 42, 86, 0.3);
+}
+
+/* Neutral elastic strap */
+
+.notebook-strap {
+  background: repeating-linear-gradient(
+    to right,
+    rgba(16, 42, 86, 0.25) 0px,
+    rgba(16, 42, 86, 0.25) 2px,
+    rgba(16, 42, 86, 0.35) 3px,
+    rgba(16, 42, 86, 0.35) 4px
+  );
+}
+
+/* Open Notebook button */
+
+.open-notebook-button {
+  color: #102A56;
+  border-color: #B69449;
+}
+
+.open-notebook-button:hover {
+  background: #102A56;
+  border-color: #102A56;
+  color: #FFFFFF;
+}
+
+.open-notebook-button:focus-visible {
+  outline-color: #102A56;
+}
+
+/* Personalisation icon */
+
+.notebook-personalisation {
+  position: absolute;
+  top: 24px;
+  right: 48px;
+  z-index: 20;
+}
+
+.palette-button {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.45);
+  color: #102A56;
+
+  border: 1px solid rgba(16, 42, 86, 0.15);
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.palette-button:hover {
+  background: #FFFFFF;
+}
+
+/* Colour selection menu */
+
+.notebook-color-picker {
+  position: absolute;
+  top: 52px;
+  right: 0;
+
+  width: 210px;
+  padding: 18px;
+  box-sizing: border-box;
+
+  background: #FFFFFF;
+  color: #102A56;
+
+  border: 1px solid #DCE3EE;
+  border-radius: 16px;
+
+  box-shadow: 0 10px 35px rgba(16, 42, 86, 0.15);
+}
+
+.notebook-color-picker p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Nine colour options */
+
+.notebook-color-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  gap: 12px;
+}
+
+.notebook-color-option {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: 1px solid rgba(16, 42, 86, 0.15);
+  border-radius: 50%;
+
+  color: #102A56;
+  font-size: 17px;
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+.notebook-color-option:hover {
+  transform: scale(1.1);
+}
+
+.notebook-color-option.selected {
+  outline: 2px solid #102A56;
+  outline-offset: 3px;
+}
+
+/* Done button */
+
+.color-done-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 9px 16px;
+
+  background: #102A56;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 20px;
+
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.palette-button:focus-visible,
+.notebook-color-option:focus-visible,
+.color-done-button:focus-visible {
+  outline: 2px solid #102A56;
+  outline-offset: 4px;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+  .notebook-personalisation {
+    top: 18px;
+    right: 34px;
+  }
+
+  .notebook-color-picker {
+    width: 195px;
+  }
+}
