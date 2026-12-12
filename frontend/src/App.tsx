@@ -74,15 +74,15 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
       <header className="header">
         <div className="brand">
           <img
-            src="/images/Bold Yoruba E with Grave Accent and Underdot.png"
+            src="/images/eko path.PNG"
             alt="Ẹ̀kọ́ Path logo"
             className="brand-logo"
           />
-          <span className="brand-name"> eko path.</span>
+          <span className="brand-name"> eko path</span>
         </div>
 
         <span className="header-caption">
-          Learning made intuitive
+          Learning that adapts to you
         </span>
       </header>
 
