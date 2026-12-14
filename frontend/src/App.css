@@ -1758,3 +1758,128 @@ It also allows the page to grow when necessary. */
   border-radius: 0;
   box-shadow: none;
 }
+
+
+/* for the mobile reponsive design */
+.mobile-close-notebook {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .mobile-close-notebook {
+    display: block;
+    margin: 0 0 12px;
+    padding: 10px 16px;
+
+    background: transparent;
+    color: #102A56;
+
+    border: 1px solid #102A56;
+    border-radius: 30px;
+
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .physical-notebook.is-open .rotating-cover {
+    pointer-events: none;
+  }
+}
+
+
+/* improving or displaying the left cover on mobile interface  */
+/* ==========================================
+   Eko Path — Mobile Notebook Width Fix
+   ========================================== */
+
+@media (max-width: 700px) {
+
+  .notebook-welcome {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 20px 16px 65px;
+  }
+
+  .physical-notebook.is-open {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    transform: none;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .notebook-content {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .notebook-content .opened-notebook {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .opened-notebook .header {
+    width: 100%;
+    padding: 20px 16px 15px 32px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+  }
+
+  .opened-notebook .hero {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 30px 16px 35px 32px;
+    box-sizing: border-box;
+  }
+
+  .opened-notebook .hero h1 {
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    overflow-wrap: break-word;
+  }
+
+  .opened-notebook .description {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .opened-notebook .topic-form {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: 18px;
+  }
+
+  .opened-notebook .topic-form input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 15px 16px;
+    font-size: 16px;
+  }
+
+  .opened-notebook .topic-form button {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px 20px;
+  }
+
+  .opened-notebook .helper-text {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .mobile-close-notebook {
+    margin-bottom: 15px;
+  }
+}

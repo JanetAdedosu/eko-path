@@ -25,6 +25,7 @@ function NotebookCover({
   isOpen,
   onOpen,
   onClose,
+  
   children,
 }: NotebookCoverProps) {
 
@@ -57,6 +58,13 @@ function NotebookCover({
           className="notebook-content"
           inert={!isOpen}
         >
+          <button
+  type="button"
+  className="mobile-close-notebook"
+  onClick={onClose}
+>
+  ← Close notebook
+</button>
           {children}
         </div>
 
