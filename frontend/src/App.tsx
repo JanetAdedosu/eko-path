@@ -63,6 +63,13 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
     onClose={() => setIsNotebookOpen(false)}
   >
     <div className="opened-notebook">
+      <button
+  type="button"
+  className="mobile-close-notebook"
+  onClick={() => setIsNotebookOpen(false)}
+>
+  ← Close notebook
+</button>
       <div className="notebook-rings" aria-hidden="true">
           {Array.from({ length: 14 }, (_, index) => (
           <span className="binding-ring" key={index} />

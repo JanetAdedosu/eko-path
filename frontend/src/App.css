@@ -2044,3 +2044,105 @@ It also allows the page to grow when necessary. */
     line-height: 1.2;
   }
 }
+
+
+
+/* ==========================================
+   Eko Path — Physical Mobile Notebook Tab
+   ========================================== */
+
+.mobile-notebook-tab {
+  display: none;
+}
+
+@media (max-width: 700px) {
+
+  .mobile-notebook-navigation {
+    display: none;
+  }
+
+  .physical-notebook.is-open {
+    position: relative;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  /* Vertical tab attached to the binding */
+
+  .mobile-notebook-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: absolute;
+    top: 115px;
+    left: 0;
+
+    width: 27px;
+    min-height: 120px;
+    padding: 12px 5px;
+
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+
+    background: #102A56;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 6px 0 0 6px;
+
+    font: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+    z-index: 30;
+  }
+
+  /* Give the tab enough space */
+
+  .opened-notebook .hero {
+    padding-left: 38px;
+    padding-right: 16px;
+  }
+
+  /* Close button inside the notebook */
+
+  .mobile-close-notebook {
+    display: block;
+    margin: 0 auto;
+    font-size: 12px;
+  }
+
+  .notebook-content > .mobile-close-notebook {
+    margin-top: 16px;
+  }
+
+  /* Allow closing from the inside cover */
+
+  .inside-cover-content .close-notebook-button {
+    display: block;
+    align-self: center;
+    order: 2;
+    margin-top: 25px;
+  }
+
+  .physical-notebook.is-open.mobile-page-cover
+  .inside-cover-content {
+    padding-left: 38px;
+  }
+}
+
+
+
+@media (max-width: 700px) {
+  .opened-notebook > .mobile-close-notebook {
+    display: block;
+    margin: 18px 16px 0 auto;
+    padding: 8px 12px;
+    font-size: 11px;
+    border: 1px solid rgba(16, 42, 86, 0.25);
+    background: transparent;
+    border-radius: 20px;
+    color: #102A56;
+  }
+}

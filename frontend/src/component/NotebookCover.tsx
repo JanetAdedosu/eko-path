@@ -60,41 +60,60 @@ function NotebookCover({
         {/* Actual topic selection page */}
 
        {isOpen && (
-  <div className="mobile-notebook-navigation">
-
-    <button
-      type="button"
-      className="mobile-close-notebook"
-      onClick={onClose}
-    >
-      ← Close notebook
-    </button>
-
-    <div className="mobile-page-switcher">
-
-      <button
-        type="button"
-        className={mobilePage === 'cover' ? 'active' : ''}
-        aria-pressed={mobilePage === 'cover'}
-        onClick={() => setMobilePage('cover')}
-      >
-        Inside cover
-      </button>
-
-      <button
-        type="button"
-        className={mobilePage === 'learning' ? 'active' : ''}
-        aria-pressed={mobilePage === 'learning'}
-        onClick={() => setMobilePage('learning')}
-      >
-        Learning page
-      </button>
-
-    </div>
-
-  </div>
+  <button
+    type="button"
+    className="mobile-notebook-tab"
+    aria-label={
+      mobilePage === 'learning'
+        ? 'Show inside cover'
+        : 'Show learning page'
+    }
+    onClick={() =>
+      setMobilePage(
+        mobilePage === 'learning' ? 'cover' : 'learning'
+      )
+    }
+  >
+    {mobilePage === 'learning'
+      ? '‹ Inside cover'
+      : 'Learning page ›'}
+  </button>
+)}
+{isOpen && (
+  <button
+    type="button"
+    className="mobile-notebook-tab"
+    aria-label={
+      mobilePage === 'learning'
+        ? 'Show inside cover'
+        : 'Show learning page'
+    }
+    onClick={() =>
+      setMobilePage(
+        mobilePage === 'learning' ? 'cover' : 'learning'
+      )
+    }
+  >
+    {mobilePage === 'learning'
+      ? '‹ Inside cover'
+      : 'Learning page ›'}
+  </button>
 )}
 
+{/* <div
+  className="notebook-content"
+  inert={!isOpen}
+>
+  {children}
+
+  <button
+    type="button"
+    className="mobile-close-notebook"
+    onClick={onClose}
+  >
+    ← Close notebook
+  </button>
+</div> */}
 <div
   className="notebook-content"
   inert={!isOpen}
@@ -102,7 +121,7 @@ function NotebookCover({
   {children}
 </div>
 
-        {/* Rotating notebook cover */}
+{/* Rotating notebook cover */}
 
         <div className="rotating-cover">
 
