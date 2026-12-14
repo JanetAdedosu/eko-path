@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import './LearningFolders.css'
 import FolderWorkspace from './FolderWorkspace'
+import { deleteFolderFiles } from '../services/fileStorage'
 
 type Folder = {
   id: string
@@ -20,9 +21,11 @@ function LearningFolders() {
 if (selectedFolder) {
   return (
     <FolderWorkspace
-      folderName={selectedFolder.name}
-      onBack={() => setActiveFolder(null)}
-    />
+  key={selectedFolder.id}
+  folderId={selectedFolder.id}
+  folderName={selectedFolder.name}
+  onBack={() => setActiveFolder(null)}
+/>
   )
 }
 
@@ -84,26 +87,55 @@ if (selectedFolder) {
   setMenuFolder(null)
 }
 
-function deleteFolder(id: string) {
+// function deleteFolder(id: string) {
+//   const folder = folders.find(folder => folder.id === id)
+
+//   if (!folder) return
+
+//   const confirmed = window.confirm(
+//     `Are you sure you want to delete "${folder.name}"?`
+//   )
+
+//   if (!confirmed) return
+
+//   setFolders(previous =>
+//     previous.filter(folder => folder.id !== id)
+//   )
+
+//   if (activeFolder === id) {
+//     setActiveFolder(null)
+//   }
+
+//   setMenuFolder(null)
+// }
+
+async function deleteFolder(id: string) {
   const folder = folders.find(folder => folder.id === id)
 
   if (!folder) return
 
   const confirmed = window.confirm(
-    `Are you sure you want to delete "${folder.name}"?`
+    `Delete "${folder.name}" and all its learning materials?`
   )
 
   if (!confirmed) return
 
-  setFolders(previous =>
-    previous.filter(folder => folder.id !== id)
-  )
+  try {
+    await deleteFolderFiles(id)
 
-  if (activeFolder === id) {
-    setActiveFolder(null)
+    setFolders(previous =>
+      previous.filter(folder => folder.id !== id)
+    )
+
+    if (activeFolder === id) {
+      setActiveFolder(null)
+    }
+
+    setMenuFolder(null)
+
+  } catch {
+    window.alert('Could not delete the folder.')
   }
-
-  setMenuFolder(null)
 }
 
   return (

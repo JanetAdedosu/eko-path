@@ -103,3 +103,87 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+
+.uploaded-files {
+  margin-top: 24px;
+}
+
+.uploaded-files h4 {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.no-files-message {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.uploaded-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(16, 42, 86, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.uploaded-file-main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #102a56;
+  text-align: left;
+  cursor: pointer;
+}
+
+.uploaded-file-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.uploaded-file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.uploaded-file-info strong {
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.uploaded-file-info small {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.remove-file-button {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: none;
+  background: transparent;
+  color: #a64b4b;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.folder-upload-area button:not(:disabled) {
+  cursor: pointer;
+}
+
+.folder-upload-area .upload-error {
+  color: #b83b3b;
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
