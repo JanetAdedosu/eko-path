@@ -38,6 +38,10 @@ function NotebookCover({
   })
 
   const [showColors, setShowColors] = useState(false)
+//   // React will now remember which page the mobile student is viewing
+// - cover means the left page.
+// - learning means the right page.
+  const [mobilePage, setMobilePage] = useState<'cover' | 'learning'>('learning')
 
   useEffect(() => {
     localStorage.setItem('notebookColor', coverColor)
@@ -49,24 +53,54 @@ function NotebookCover({
   style={{ '--notebook-color': coverColor } as React.CSSProperties}
 >
       <div
-        className={`physical-notebook ${isOpen ? 'is-open' : ''}`}
+      // updating physical notebook
+        className={`physical-notebook ${isOpen ? 'is-open' : ''} mobile-page-${mobilePage}`}
       >
 
         {/* Actual topic selection page */}
 
-        <div
-          className="notebook-content"
-          inert={!isOpen}
-        >
-          <button
-  type="button"
-  className="mobile-close-notebook"
-  onClick={onClose}
+       {isOpen && (
+  <div className="mobile-notebook-navigation">
+
+    <button
+      type="button"
+      className="mobile-close-notebook"
+      onClick={onClose}
+    >
+      ← Close notebook
+    </button>
+
+    <div className="mobile-page-switcher">
+
+      <button
+        type="button"
+        className={mobilePage === 'cover' ? 'active' : ''}
+        aria-pressed={mobilePage === 'cover'}
+        onClick={() => setMobilePage('cover')}
+      >
+        Inside cover
+      </button>
+
+      <button
+        type="button"
+        className={mobilePage === 'learning' ? 'active' : ''}
+        aria-pressed={mobilePage === 'learning'}
+        onClick={() => setMobilePage('learning')}
+      >
+        Learning page
+      </button>
+
+    </div>
+
+  </div>
+)}
+
+<div
+  className="notebook-content"
+  inert={!isOpen}
 >
-  ← Close notebook
-</button>
-          {children}
-        </div>
+  {children}
+</div>
 
         {/* Rotating notebook cover */}
 
@@ -172,6 +206,7 @@ function NotebookCover({
               className="open-notebook-button"
               onClick={() => {
                 setShowColors(false)
+                setMobilePage('learning')
                 onOpen()
               }}
             >
