@@ -1883,3 +1883,164 @@ It also allows the page to grow when necessary. */
     margin-bottom: 15px;
   }
 }
+
+
+/* ==========================================
+   Eko Path — Mobile Notebook Navigation
+   ========================================== */
+
+.mobile-notebook-navigation {
+  display: none;
+}
+
+@media (max-width: 700px) {
+
+  .notebook-welcome {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 20px 16px 65px;
+  }
+
+  .physical-notebook.is-open {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    transform: none;
+    margin: 0 auto;
+  }
+
+  /* Mobile navigation */
+
+  .mobile-notebook-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .mobile-close-notebook {
+    align-self: flex-start;
+    margin: 0;
+  }
+
+  .mobile-page-switcher {
+    display: flex;
+    width: 100%;
+    gap: 4px;
+    padding: 4px;
+    background: #E1E8F3;
+    border-radius: 30px;
+  }
+
+  .mobile-page-switcher button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 24px;
+    background: transparent;
+    color: #102A56;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .mobile-page-switcher button.active {
+    background: #102A56;
+    color: #FFFFFF;
+  }
+
+  /* Right learning page */
+
+  .physical-notebook.is-open.mobile-page-learning
+  .notebook-content {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Hide the right page when viewing the cover */
+
+  .physical-notebook.is-open.mobile-page-cover
+  .notebook-content {
+    display: none;
+  }
+
+  /* Show the inside cover as a mobile page */
+
+  .physical-notebook.is-open.mobile-page-cover
+  .rotating-cover {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+  }
+
+  .physical-notebook.is-open.mobile-page-cover
+  .cover-front {
+    display: none;
+  }
+
+  .physical-notebook.is-open.mobile-page-cover
+  .cover-back {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 550px;
+    transform: none;
+    clip-path: none;
+    border-radius: 16px;
+    pointer-events: auto;
+  }
+
+  .physical-notebook.is-open.mobile-page-cover
+  .inside-cover-content {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 30px 24px;
+    overflow: visible;
+  }
+
+  /* Avoid displaying two close buttons */
+
+  .inside-cover-content .close-notebook-button {
+    display: none;
+  }
+
+  .learning-philosophy {
+    margin-top: 10px;
+  }
+
+  /* Prevent horizontal overflow */
+
+  .notebook-content,
+  .opened-notebook,
+  .opened-notebook .hero,
+  .opened-notebook .header,
+  .opened-notebook .topic-form {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .opened-notebook .topic-form input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .opened-notebook .header-caption {
+    display: none;
+  }
+
+  .opened-notebook .hero h1 {
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.2;
+  }
+}
