@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import type { FormEvent } from 'react'
 
 type LearningWorkspaceProps = {
   topic: string
@@ -11,7 +13,7 @@ function LearningWorkspace({
     const [studentAnswer, setStudentAnswer] = useState('')
     const [submittedAnswer, setSubmittedAnswer] = useState<string | null>(null)
 
-function handleSubmitAnswer(event: React.FormEvent<HTMLFormElement>) {
+function handleSubmitAnswer(event: FormEvent<HTMLFormElement>) {
   event.preventDefault()
 
   const answer = studentAnswer.trim()
