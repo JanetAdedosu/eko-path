@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import './LearningFolders.css'
+import FolderWorkspace from './FolderWorkspace'
 
 type Folder = {
   id: string
@@ -12,6 +13,18 @@ function LearningFolders() {
   const [folders, setFolders] = useState<Folder[]>(() => {
     try {
       const savedFolders = localStorage.getItem('ekoFolders')
+      const selectedFolder = folders.find(
+  folder => folder.id === activeFolder
+)
+
+if (selectedFolder) {
+  return (
+    <FolderWorkspace
+      folderName={selectedFolder.name}
+      onBack={() => setActiveFolder(null)}
+    />
+  )
+}
 
       return savedFolders ? JSON.parse(savedFolders) : []
     } catch {
@@ -264,11 +277,11 @@ function deleteFolder(id: string) {
 
             </button>
 
-            {activeFolder === folder.id && (
+            {/* {activeFolder === folder.id && (
               <div className="folder-content">
                 <p>No learning materials yet.</p>
               </div>
-            )}
+            )} */}
 
           </div>
         ))}

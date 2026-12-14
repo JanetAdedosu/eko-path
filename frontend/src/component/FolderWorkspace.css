@@ -1,0 +1,105 @@
+.folder-workspace {
+  width: 100%;
+  min-width: 0;
+  color: #102a56;
+  text-align: left;
+}
+
+.back-to-folders {
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: #3865a0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.folder-workspace-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.workspace-folder-icon {
+  width: 48px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.folder-workspace-header h3 {
+  margin: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.folder-workspace-description {
+  font-size: 12px;
+  opacity: 0.65;
+  margin: 10px 0 20px;
+}
+
+.folder-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.folder-section {
+  padding: 14px 10px;
+  border: 1px solid rgba(16, 42, 86, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.section-icon {
+  font-size: 24px;
+}
+
+.folder-section h4 {
+  font-size: 12px;
+  margin: 10px 0 5px;
+  font-weight: 500;
+}
+
+.folder-section p {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.folder-upload-area {
+  margin-top: 20px;
+  padding: 20px 10px;
+  border: 1px dashed rgba(16, 42, 86, 0.3);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.upload-icon {
+  font-size: 30px;
+}
+
+.folder-upload-area h4 {
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.folder-upload-area p {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.folder-upload-area button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #102a56;
+  color: white;
+  font-size: 12px;
+}
+
+.folder-upload-area button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
