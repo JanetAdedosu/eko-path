@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react'
 import type { ReactNode } from 'react'
+import LearningFolders from './LearningFolders'
 
 type NotebookCoverProps = {
   isOpen: boolean
@@ -286,6 +287,8 @@ function NotebookCover({
           <p>Learning that follows your needs, not a fixed path.</p>
         </div>
       </div>
+
+      <LearningFolders />
 
       <p className="inside-cover-footer">
         Every mind learns differently.

@@ -22,6 +22,7 @@ function LearningFolders() {
   const [folderName, setFolderName] = useState('')
   const [isCreating, setIsCreating] = useState(false)
   const [activeFolder, setActiveFolder] = useState<string | null>(null)
+  const [menuFolder, setMenuFolder] = useState<string | null>(null)
 
   // Save folders whenever they change.
 
@@ -46,6 +47,51 @@ function LearningFolders() {
     setFolderName('')
     setIsCreating(false)
   }
+
+  function renameFolder(id: string) {
+  const folder = folders.find(folder => folder.id === id)
+
+  if (!folder) return
+
+  const newName = window.prompt(
+    'Rename folder',
+    folder.name
+  )
+
+  if (!newName?.trim()) return
+
+  setFolders(previous =>
+    previous.map(folder =>
+      folder.id === id
+        ? { ...folder, name: newName.trim() }
+        : folder
+    )
+  )
+
+  setMenuFolder(null)
+}
+
+function deleteFolder(id: string) {
+  const folder = folders.find(folder => folder.id === id)
+
+  if (!folder) return
+
+  const confirmed = window.confirm(
+    `Are you sure you want to delete "${folder.name}"?`
+  )
+
+  if (!confirmed) return
+
+  setFolders(previous =>
+    previous.filter(folder => folder.id !== id)
+  )
+
+  if (activeFolder === id) {
+    setActiveFolder(null)
+  }
+
+  setMenuFolder(null)
+}
 
   return (
     <section className="learning-folders">
@@ -117,6 +163,44 @@ function LearningFolders() {
 
         {folders.map(folder => (
           <div className="folder-item" key={folder.id}>
+            <div className="folder-options">
+
+  <button
+    type="button"
+    className="folder-menu-button"
+    aria-label={`Options for ${folder.name}`}
+    aria-expanded={menuFolder === folder.id}
+    onClick={() =>
+      setMenuFolder(
+        menuFolder === folder.id ? null : folder.id
+      )
+    }
+  >
+    ⋯
+  </button>
+
+  {menuFolder === folder.id && (
+    <div className="folder-menu">
+
+      <button
+        type="button"
+        onClick={() => renameFolder(folder.id)}
+      >
+        Rename
+      </button>
+
+      <button
+        type="button"
+        className="delete-folder-button"
+        onClick={() => deleteFolder(folder.id)}
+      >
+        Delete
+      </button>
+
+    </div>
+  )}
+
+</div>
 
             <button
               type="button"
@@ -129,7 +213,7 @@ function LearningFolders() {
               }
             >
 
-              <svg
+              {/* <svg
                 width="24"
                 height="24"
                 viewBox="0 0 24 24"
@@ -139,13 +223,44 @@ function LearningFolders() {
                 aria-hidden="true"
               >
                 <path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-              </svg>
+              </svg> */}
+              <svg
+  viewBox="0 0 110 90"
+  className="folder-icon"
+  aria-hidden="true"
+>
+  <path
+    d="M8 20 Q8 12 16 12 H39 L49 23 H94 Q102 23 102 31 V74 Q102 81 94 81 H16 Q8 81 8 74Z"
+    fill="#dedede"
+    stroke="#c9c9c9"
+  />
+
+  <rect
+    x="17"
+    y="23"
+    width="76"
+    height="42"
+    rx="3"
+    fill="#fffdf9"
+    stroke="#d8d8d8"
+  />
+
+  <rect
+    x="8"
+    y="32"
+    width="94"
+    height="49"
+    rx="7"
+    fill="#ffffff"
+    stroke="#d1d1d1"
+  />
+</svg>
 
               <span>{folder.name}</span>
 
-              <span className="folder-arrow">
+              {/* <span className="folder-arrow">
                 {activeFolder === folder.id ? '⌄' : '›'}
-              </span>
+              </span> */}
 
             </button>
 

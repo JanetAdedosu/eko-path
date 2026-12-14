@@ -71,13 +71,19 @@
   cursor: not-allowed;
 }
 
-.folders-list {
+/* .folders-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
+} */
+ .folders-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 10px;
+  align-items: start;
 }
 
-.folder-card {
+/* .folder-card {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -90,8 +96,23 @@
   text-align: left;
   cursor: pointer;
   font-size: 13px;
+} */
+.folder-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #102a56;
+  text-align: center;
+  cursor: pointer;
+  font-size: 11px;
 }
-
 .folder-card svg {
   color: #b69449;
   flex-shrink: 0;
@@ -134,4 +155,99 @@
   color: #3865a0;
   font-size: 12px;
   cursor: pointer;
+}
+
+
+.folder-card .folder-icon {
+  width: 100%;
+  max-width: 90px;
+  height: auto;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
+  transition: transform 0.2s ease;
+}
+
+.folder-card:hover {
+  background: transparent;
+}
+
+.folder-card:hover .folder-icon {
+  transform: translateY(-4px);
+}
+
+.folder-card span {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 380px) {
+  .folders-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+.folder-item {
+  position: relative;
+  min-width: 0;
+  padding-top: 16px;
+}
+
+.folder-options {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+}
+
+.folder-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #102a56;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.folder-menu-button:hover {
+  background: rgba(16, 42, 86, 0.08);
+}
+
+.folder-menu {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  min-width: 100px;
+  padding: 5px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+}
+
+.folder-menu button {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  text-align: left;
+  color: #102a56;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.folder-menu button:hover {
+  background: #f3f5f8;
+}
+
+.folder-menu .delete-folder-button {
+  color: #b83b3b;
 }
