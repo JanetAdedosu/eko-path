@@ -1583,7 +1583,7 @@ background-blend-mode: soft-light, normal;
 }
 
 
-/* Match the bottom edge to the selected notebook colour */
+/* Match the bottom edge to the selected notebook colour,retain the realistic notebook thickness without the mismatched navy strip. */
 
 .notebook-content .opened-notebook {
   box-shadow:
@@ -1595,4 +1595,166 @@ background-blend-mode: soft-light, normal;
       black 25%
     ),
     0 25px 60px rgba(16, 42, 86, 0.18);
+}
+
+
+/* This should prevent vertical centring from pushing the top of a tall notebook 
+outside the visible screen. 
+It also allows the page to grow when necessary. */
+.notebook-welcome {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  height: auto;
+  align-items: flex-start;
+  padding-top: 40px;
+  padding-bottom: 85px;
+}
+
+.physical-notebook {
+  margin-block: auto;
+}
+
+
+/* Match the opened notebook to the selected cover??? */
+
+.notebook-content .opened-notebook,
+.rotating-cover .cover-back {
+  border-color: var(--notebook-color, #F3E9D2);
+}
+
+
+
+
+
+/* ==========================================
+   Eko Path — Inside Notebook Cover
+   ========================================== */
+
+/* Allow interaction with the opened cover */
+
+.physical-notebook.is-open .rotating-cover {
+  pointer-events: auto;
+}
+
+.physical-notebook.is-open .cover-front {
+  pointer-events: none;
+}
+
+.physical-notebook.is-open .cover-back {
+  pointer-events: auto;
+}
+
+/* Place content within the visible part of the cover */
+
+.inside-cover-content {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+
+  width: 45%;
+  box-sizing: border-box;
+  padding: 30px 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  color: #102A56;
+  overflow-y: auto;
+}
+
+/* Close notebook button */
+
+.close-notebook-button {
+  align-self: flex-start;
+
+  background: transparent;
+  color: #102A56;
+
+  border: 1px solid rgba(16, 42, 86, 0.25);
+  border-radius: 30px;
+
+  padding: 10px 15px;
+  font: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.close-notebook-button:hover {
+  background: rgba(16, 42, 86, 0.08);
+}
+
+/* Learning philosophy */
+
+.learning-philosophy {
+  margin-top: 40px;
+}
+
+.learning-philosophy h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+}
+
+.journey-tagline {
+  font-size: 14px;
+  font-style: italic;
+  color: #68758A;
+
+  padding-bottom: 20px;
+  border-bottom: 1px solid #D3C5AE;
+}
+
+.learning-principle {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.learning-principle > span {
+  color: #3865A0;
+  font-size: 13px;
+  font-weight: 600;
+  padding-top: 3px;
+}
+
+.learning-principle h3 {
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.learning-principle p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #68758A;
+  margin: 0;
+}
+
+.inside-cover-footer {
+  margin-top: 35px;
+  padding-top: 18px;
+
+  border-top: 1px solid #D3C5AE;
+
+  color: #68758A;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Integrate the learning workspace into the notebook */
+
+.opened-notebook .learning-workspace {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }

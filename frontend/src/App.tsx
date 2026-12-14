@@ -36,16 +36,16 @@ function App() {
 React displays NotebookCover.
 
 When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React renders the application again, skips the closed notebook condition and displays our existing homepage.*/
-    if (activeTopic !== null) {
-  return (
-    <div className="app">
-      <LearningWorkspace
-        topic={activeTopic}
-        onBack={() => setActiveTopic(null)}
-      />
-    </div>
-  )
-}
+//     if (activeTopic !== null) {
+//   return (
+//     <div className="app">
+//       <LearningWorkspace
+//         topic={activeTopic}
+//         onBack={() => setActiveTopic(null)}
+//       />
+//     </div>
+//   )
+// }
     
 
   //   if (!selectedTopic) return
@@ -60,6 +60,7 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
   <NotebookCover
     isOpen={isNotebookOpen}
     onOpen={() => setIsNotebookOpen(true)}
+    onClose={() => setIsNotebookOpen(false)}
   >
     <div className="opened-notebook">
       <div className="notebook-rings" aria-hidden="true">
@@ -86,6 +87,18 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
         </span>
       </header>
 
+      {activeTopic !== null ? (
+
+          <LearningWorkspace
+            topic={activeTopic}
+            onBack={() => setActiveTopic(null)}
+          />
+
+        ) : (
+
+      
+
+
       <main className="hero">
         <p className="eyebrow">YOUR SPACE TO UNDERSTAND</p>
 
@@ -95,8 +108,7 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
         </h1>
 
         <p className="description">
-          No perfect prompts. No complicated setup.
-          Just begin.
+          No perfect prompts.Just begin.
         </p>
 
         <form
@@ -127,6 +139,7 @@ When the student clicks Open Notebook, setIsNotebookOpen(true) runs. React rende
           Your learning journey begins with one topic.
         </p>
       </main>
+        )}
     </div>
     </NotebookCover>
   )

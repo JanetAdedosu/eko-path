@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 type NotebookCoverProps = {
   isOpen: boolean
   onOpen: () => void
+  onClose: () => void
   children: ReactNode
 }
 
@@ -23,6 +24,7 @@ const notebookColors = [
 function NotebookCover({
   isOpen,
   onOpen,
+  onClose,
   children,
 }: NotebookCoverProps) {
 
@@ -60,16 +62,14 @@ function NotebookCover({
 
         {/* Rotating notebook cover */}
 
-        <div
-          className="rotating-cover"
-          inert={isOpen}
-        >
+        <div className="rotating-cover">
 
           {/* Front side */}
 
           <div
             className="notebook-cover cover-front"
             style={{ backgroundColor: coverColor }}
+            inert={isOpen}
           >
 
             <div
@@ -174,10 +174,66 @@ function NotebookCover({
 
           {/* Inside of the cover */}
 
-          <div
+          {/* <div
             className="cover-back"
             aria-hidden="true"
-          />
+          /> */}
+
+<div
+  className="cover-back"
+  inert={!isOpen}
+>
+  <div className="inside-cover-content">
+
+    <button
+      type="button"
+      className="close-notebook-button"
+      onClick={onClose}
+    >
+      ← Close notebook
+    </button>
+
+    <div className="learning-philosophy">
+
+      <h2>Your learning journey</h2>
+
+      <p className="journey-tagline">
+        Your pace. Your path.
+      </p>
+
+      <div className="learning-principle">
+        <span>01</span>
+        <div>
+          <h3>Understand</h3>
+          <p>Learn the why, not just the what.</p>
+        </div>
+      </div>
+
+      <div className="learning-principle">
+        <span>02</span>
+        <div>
+          <h3>Remember</h3>
+          <p>Turn understanding into lasting knowledge.</p>
+        </div>
+      </div>
+
+      <div className="learning-principle">
+        <span>03</span>
+        <div>
+          <h3>Adapt</h3>
+          <p>Learning that follows your needs, not a fixed path.</p>
+        </div>
+      </div>
+
+      <p className="inside-cover-footer">
+        Every mind learns differently.
+      </p>
+
+    </div>
+
+  </div>
+</div>
+
 
         </div>
 
