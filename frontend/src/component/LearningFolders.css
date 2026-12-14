@@ -1,0 +1,137 @@
+.learning-folders {
+  width: 100%;
+  min-width: 0;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(16, 42, 86, 0.15);
+  color: #102a56;
+}
+
+.folders-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.folders-header h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.add-folder-button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(16, 42, 86, 0.2);
+  border-radius: 50%;
+  background: transparent;
+  color: #102a56;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.folders-description {
+  font-size: 12px;
+  opacity: 0.65;
+  margin: 8px 0 16px;
+}
+
+.create-folder-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.create-folder-form input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid rgba(16, 42, 86, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #102a56;
+  font: inherit;
+  font-size: 13px;
+}
+
+.create-folder-form button {
+  padding: 7px 12px;
+  border: 1px solid rgba(16, 42, 86, 0.2);
+  border-radius: 6px;
+  background: transparent;
+  color: #102a56;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.create-folder-form button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.folders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.folder-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(16, 42, 86, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #102a56;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.folder-card svg {
+  color: #b69449;
+  flex-shrink: 0;
+}
+
+.folder-card span {
+  overflow-wrap: anywhere;
+}
+
+.folder-card:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.folder-arrow {
+  margin-left: auto;
+  font-size: 18px;
+}
+
+.folder-content {
+  padding: 10px 15px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.empty-folders {
+  padding: 15px 10px;
+  text-align: center;
+  border: 1px dashed rgba(16, 42, 86, 0.2);
+  border-radius: 8px;
+}
+
+.empty-folders p {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.empty-folders button {
+  background: transparent;
+  border: none;
+  color: #3865a0;
+  font-size: 12px;
+  cursor: pointer;
+}
